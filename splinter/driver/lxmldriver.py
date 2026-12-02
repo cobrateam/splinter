@@ -470,6 +470,13 @@ class LxmlControlElement(LxmlElement):
         return bool(self._control.value)
 
     def click(self):
+        if self._control.tag == "input" and self._control.type == "checkbox":
+            if self._is_disabled():
+                return
+
+            self._control.checked = not self._control.checked
+            return
+
         parent_form = self._get_parent_form()
 
         if self._control.get("type") == "submit":
@@ -493,6 +500,20 @@ class LxmlControlElement(LxmlElement):
     def _get_parent_form(self):
         parent_form = next(self._control.iterancestors("form"))
         return self.parent._forms.setdefault(parent_form._name(), parent_form)
+
+    def _is_disabled(self):
+        if self._control.get("disabled") is not None:
+            return True
+
+        for fieldset in self._control.iterancestors("fieldset"):
+            if fieldset.get("disabled") is None:
+                continue
+
+            first_legend = fieldset.find("legend")
+            if first_legend is None or self._control not in first_legend.iterdescendants():
+                return True
+
+        return False
 
     def check(self):
         self._control.value = ["checked"]
