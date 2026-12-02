@@ -41,3 +41,24 @@ def test_can_clear_url_content(browser, app_url):
     browser.visit(app_url)
     with pytest.raises(NotImplementedError):
         browser.find_by_name("url_input").first.clear()
+
+
+@pytest.mark.parametrize("name", ["disabled-checkbox", "fieldset-checkbox"])
+def test_click_does_not_toggle_disabled_checkbox(browser, app_url, name):
+    browser.visit(app_url)
+    elem = browser.find_by_name(name)
+    assert elem.checked
+
+    elem.click()
+
+    assert elem.checked
+
+
+def test_click_toggles_checkbox_in_first_legend_of_disabled_fieldset(browser, app_url):
+    browser.visit(app_url)
+    elem = browser.find_by_name("legend-checkbox")
+    assert elem.checked
+
+    elem.click()
+
+    assert not elem.checked
