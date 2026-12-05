@@ -40,7 +40,8 @@ class WebDriver(BaseWebDriver):
                 stacklevel=2,
             )
 
-        options = Options() or options
+        if options is None:
+            options = Options()
         options.use_chromium = chromium
 
         self.config = config or Config(
