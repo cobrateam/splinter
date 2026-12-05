@@ -22,9 +22,11 @@ Splinter is a simple and consistent API for web application automation.
 
 |pypi| |pypi_version| |license| |build|
 
-* `Documentation <https://splinter.readthedocs.io>`_
+* `Stable documentation <https://splinter.readthedocs.io/en/stable/>`_
+  and `development documentation <https://splinter.readthedocs.io/en/latest/>`_.
 
-* `Changelog <https://splinter.readthedocs.io/en/latest/changelog.html>`_
+* `Stable changelog <https://splinter.readthedocs.io/en/stable/news.html>`_
+  and `development changelog <https://splinter.readthedocs.io/en/latest/overview/changelog.html>`_.
 
 Key features:
 
@@ -58,9 +60,11 @@ Example
 Getting Started
 ===============
 
-* `Installation <https://splinter.readthedocs.io/en/latest/install/install.html>`_
+* `Stable installation guide <https://splinter.readthedocs.io/en/stable/install/install.html>`_
+  and `development installation guide <https://splinter.readthedocs.io/en/latest/install/install.html>`_.
 
-* `Tutorial <https://splinter.readthedocs.io/en/latest/overview/tutorial.html>`_
+* `Stable tutorial <https://splinter.readthedocs.io/en/stable/tutorial.html>`_
+  and `development tutorial <https://splinter.readthedocs.io/en/latest/overview/tutorial.html>`_.
 
 
 Pytest Plugins
